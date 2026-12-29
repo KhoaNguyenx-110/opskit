@@ -1,0 +1,9 @@
+# File sinh ra khi chạy, không thuộc về mã nguồn
+*.log
+/backups/
+/tmp/
+
+# Bí mật: không bao giờ commit
+.env
+*.pem
+

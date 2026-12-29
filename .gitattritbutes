@@ -1,0 +1,2 @@
+# Luôn dùng xuống dòng kiểu Linux (LF), kể cả khi clone lại trên windows
+* text = auto eol=lf
