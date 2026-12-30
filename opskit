@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# opskit - bộ công cụ nhỏ để quản trị server
+set -euo pipefail
+# Tìm thư mục thật của chương trình, kể cả khi được gọi qua symlink
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+OPSKIT_ROOT="$(dirname "$SCRIPT_PATH")"
+# shellcheck source=lib/common.sh
+source "$OPSKIT_ROOT/lib/common.sh"
+usage() {
+cat <<'EOF'
+Usage: opskit <command> [options]
+Commands:
+help Show this help
+Run 'opskit <command> -h' for command options.
+EOF
+}
+main() {
+local cmd="${1:-help}"
+if (( $# > 0 )); then shift; fi
+case "$cmd" in
+help|-h|--help) usage ;;
+*) usage >&2; die "Unknown command: $cmd" ;;
+esac
+}
+main "$@"
