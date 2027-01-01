@@ -11,8 +11,10 @@ cat <<'EOF'
 Usage: opskit <command> [options]
 Commands:
 help Show this help
+backup Archive a directory and prune old archives
 genlog Generate a sample access log
 log Summarise an access log
+health Check disk, memory, load and URLs
 Run 'opskit <command> -h' for command options.
 EOF
 }
@@ -23,6 +25,7 @@ case "$cmd" in
 genlog) exec "$OPSKIT_ROOT/comands/genlog.sh" "$@";;
 log) exec "$OPSKIT_ROOT/comands/log.sh" "$@";;
 backup) exec "$OPSKIT_ROOT/comands/backup.sh" "$@" ;;
+health) exec "$OPSKIT_ROOT/comands/healthcheck.sh" "$@" ;;
 help|-h|--help) usage ;;
 *) usage >&2; die "Unknown command: $cmd" ;;
 esac
