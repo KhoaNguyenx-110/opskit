@@ -22,6 +22,7 @@ if (( $# > 0 )); then shift; fi
 case "$cmd" in
 genlog) exec "$OPSKIT_ROOT/comands/genlog.sh" "$@";;
 log) exec "$OPSKIT_ROOT/comands/log.sh" "$@";;
+backup) exec "$OPSKIT_ROOT/comands/backup.sh" "$@" ;;
 help|-h|--help) usage ;;
 *) usage >&2; die "Unknown command: $cmd" ;;
 esac
