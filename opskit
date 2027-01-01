@@ -11,6 +11,8 @@ cat <<'EOF'
 Usage: opskit <command> [options]
 Commands:
 help Show this help
+genlog Generate a sample access log
+log Summarise an access log
 Run 'opskit <command> -h' for command options.
 EOF
 }
@@ -18,6 +20,9 @@ main() {
 local cmd="${1:-help}"
 if (( $# > 0 )); then shift; fi
 case "$cmd" in
+genlog) exec "$OPSKIT_ROOT/comands/genlog.sh" "$@";;
+log) exec "$OPSKIT_ROOT/comands/log.sh" "$@";;
+backup) exec "$OPSKIT_ROOT/comands/backup.sh" "$@" ;;
 help|-h|--help) usage ;;
 *) usage >&2; die "Unknown command: $cmd" ;;
 esac
